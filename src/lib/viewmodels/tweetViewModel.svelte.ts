@@ -1,3 +1,7 @@
+/**
+* ViewModel will contain state and function handler to view,
+* You can interact with modle and store from here
+*/
 import { TweetModel } from '../models/servers/tweetsModel.ts'
 import { tweetStore } from '$lib/stores/tweetStore.js';
 
