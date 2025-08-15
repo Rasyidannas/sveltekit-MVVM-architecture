@@ -1,40 +1,13 @@
 <script lang="ts">
   import type { PageProps } from './$types';
   import testViewModel  from '$lib/viewmodels/testViewModel.svelte';
-  import { TweetViewModel } from '$lib/viewmodels/tweetViewModel.svelte';
-  
-  // import { tweetStore } from '$lib/stores/tweetStore.js';
-  // import { useCounter } from '$lib/stores/testStore';
-
-  // const { data, setLoading, setError, setTweets } = tweetStore;
-  // const { count, increment } = useCounter();
-  
-  // let { data }: PageProps = $props();
-  // let list = data.tweets.list
-
-  // let page = $state(0);
-  // let newTweets  
-
-  // async function loadPageHandler() {
-  //   page = page + 25
-  //   console.log(page)
-  //   const response = await fetch('/api/pagination', {
-  //     method: 'POST',
-  //     body: JSON.stringify({ page }),
-  //     headers: {
-  //       'content-type': 'application/json'
-  //     }
-  //   })
-  //   newTweets = await response.json()
-    
-  //   console.log(newTweets)
-  // }
+  import { tweetViewModel } from '$lib/viewmodels/tweetViewModel.svelte';
   
   const url = 'http://192.168.8.129:8080/api/v2/tables/mvh9xtbmu316goi/records';
   const query = '?offset=0&limit=25&where=&viewId=vw29zr83qn0ugsxt';
   const token = 'D86xvq5k3ljXAykA68FLqvNR8ZnrIDOcwdWSM-HV';
   
-  const tweets = new TweetViewModel(url, token, query);
+  const tweets = tweetViewModel(url, token, query);
   console.log(tweets.isLoading, tweets.isError, tweets.errorMessage);
 
   const test = testViewModel();
